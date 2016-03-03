@@ -27,4 +27,8 @@ int index = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '
 
 O modelo trata como referência todos os atributos que não são de tipos primitivos. Como String, Objeto e List(Vetor).
 
-Como podemos ver no exemplo anterior a classe ```TERM_MAPPING``` tem os atributos ```CODE_PHRASE```, um ```char``` e um ```DV_CODED_TEXT```.
+Como podemos ver no exemplo anterior a classe ```TERM_MAPPING``` tem os atributos ```CODE_PHRASE```, ```char``` e um ```DV_CODED_TEXT```.
+```java
+int index = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '>', idDvCodedText);
+```
+
