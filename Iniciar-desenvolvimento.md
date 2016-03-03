@@ -5,12 +5,26 @@ Para criar uma instância da implementação alternativa podemos utilizar a clas
 ```java
 Mr mr = new MrFactory().getMr();
 ```
-
+## Adicionar uma classe
 Adicionar uma instância da classe DV_STATE do modelo de referência.
 ```java
-int index = mr.adicionaDvBoolean(true);
+int index = mr.adicionaDvState(19875, false);
 ```
 Observe que em todas as funções de ```adicionar``` na classe de Mr retorna um index, que é a referência do objeto em relação a sua posição armazenada no vetor de bytes.
 
+### Referência de uma atributo
+```java
+int idDvCodedText = mr.adicionaDvCodedText(
+                mr.adicionaDvUri("http://google.com.br"),
+                mr.adicionaCodePhrase("centc251::nnnnnnn"),
+                mr.adicionaCodePhrase("centc252::nnnnnnn"),
+                mr.adicionaCodePhrase("centc253::nnnnnnn"),
+                18, "a", "b"
+        );
 
+int index = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '>', idDvCodedText);
+```
 
+O modelo trata como referência todos os atributos que não são de tipos primitivos. Como String, Objeto e List(Vetor).
+
+Como podemos ver no exemplo anterior a classe ```TERM_MAPPING``` tem os atributos ```CODE_PHRASE```, um ```char``` e um ```DV_CODED_TEXT```.
