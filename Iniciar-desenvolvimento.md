@@ -9,6 +9,12 @@ Mr mr = new MrFactory().getMr();
 Adicionar uma instância da classe DV_STATE do modelo de referência.
 ```java
 int index = mr.adicionaDvState(19875, false);
+...
+...
+... mr.adicionaDvIdentifier("issuer", "assigner", "id", "type");
+... mr.adicionaDvUri("http://www.openehr.org/releases");
+... mr.adicionaDvEhrUri("http://inf.ufg.br/");
+... mr.adicionaCodePhrase("centc251::nnnnnnn");
 ```
 Observe que em todas as funções ```adicionar``` da classe ```Mr``` retornam um index, que é o identificador do objeto em relação a sua posição armazenada no vetor de bytes.
 
@@ -29,8 +35,8 @@ int index = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '
 
 O modelo trata como referência todos os atributos que não são de tipos primitivos. Como String, Objeto e List(Vetor).
 
-Como podemos ver no exemplo anterior a classe ```TERM_MAPPING``` tem os atributos ```CODE_PHRASE```, ```char``` e um ```DV_CODED_TEXT```.
+Como podemos ver no exemplo anterior a classe ```TERM_MAPPING``` é composta de atribtuos do tipo ```CODE_PHRASE```, ```char``` e um ```DV_CODED_TEXT```.
 ```java
 int index = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '>', idDvCodedText);
 ```
-Portanto o devemos primeiro adicionar ```CODE_PHRASE``` e ```DV_CODED_TEXT``` e depois adicionar ```TERM_MAPPING```
+Portanto devemos primeiro adicionar o ```CODE_PHRASE``` e o ```DV_CODED_TEXT``` antes de adicionar o ```TERM_MAPPING```.
