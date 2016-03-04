@@ -40,3 +40,16 @@ Como podemos ver no exemplo anterior a classe ```TERM_MAPPING``` é composta de 
 int index = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '>', idDvCodedText);
 ```
 Portanto devemos primeiro adicionar o ```CODE_PHRASE``` e o ```DV_CODED_TEXT``` antes de adicionar o ```TERM_MAPPING```.
+
+## Vetor
+```java
+int[] offset = new int[4];
+mr.startVector(offset.length);
+
+offset[0] = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '>', createDvCodedText(mr));
+offset[1] = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '>', createDvCodedText(mr));
+offset[2] = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '>', createDvCodedText(mr));
+offset[3] = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '>', createDvCodedText(mr));
+
+mr.endVector(offset);
+```
