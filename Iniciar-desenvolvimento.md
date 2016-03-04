@@ -41,17 +41,36 @@ int index = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '
 ```
 Portanto devemos primeiro adicionar o ```CODE_PHRASE``` e o ```DV_CODED_TEXT``` antes de adicionar o ```TERM_MAPPING```.
 
-## Vetor
+### Vetor / Array
+Uma lista de objetos pode ser adicionada da seguinte forma:
 ```java
-int[] offset = new int[4];
+int[] items = new int[4];
 
-mr.startVector(offset.length);
+// iniciar um vetor com a quantidade de itens armazenados
+mr.startVector(itemsIds.length);
 
 // adicionar cada item do vetor
-offset[0] = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc252::nnnnnny"), '>', createDvCodedText(mr));
-offset[1] = mr.adicionaTermMapping(mr.adicionaCodePhrase("rentc253::nnnngnn"), '<', createDvCodedText(mr));
-offset[2] = mr.adicionaTermMapping(mr.adicionaCodePhrase("dentc254::nnpnnnn"), '=', createDvCodedText(mr));
-offset[3] = mr.adicionaTermMapping(mr.adicionaCodePhrase("xentc255::innnnnn"), '>', createDvCodedText(mr));
+items[0] = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc252::nnnnnny"), '>', createDvCodedText(mr));
+items[1] = mr.adicionaTermMapping(mr.adicionaCodePhrase("rentc253::nnnngnn"), '<', createDvCodedText(mr));
+items[2] = mr.adicionaTermMapping(mr.adicionaCodePhrase("dentc254::nnpnnnn"), '=', createDvCodedText(mr));
+items[3] = mr.adicionaTermMapping(mr.adicionaCodePhrase("xentc255::innnnnn"), '>', createDvCodedText(mr));
 
-mr.endVector(offset);
+int index = mr.endVector(items);
+```
+
+Indicar a quantidade de itens que devem ser armazenados no vetor.
+```java 
+mr.startVector(numero_de_itens)
+```
+
+Adicionar os itens do vetor.
+```java
+items[0] = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc252::nnnnnny"), '>', createDvCodedText(mr));
+items[1] = ...
+...
+```
+
+Finalizar o vetor informando a lista com as referências dos items inseridos no vetor.
+``` java
+mr.endVector(items);
 ```
