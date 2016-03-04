@@ -44,12 +44,14 @@ Portanto devemos primeiro adicionar o ```CODE_PHRASE``` e o ```DV_CODED_TEXT``` 
 ## Vetor
 ```java
 int[] offset = new int[4];
+
 mr.startVector(offset.length);
 
-offset[0] = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '>', createDvCodedText(mr));
-offset[1] = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '>', createDvCodedText(mr));
-offset[2] = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '>', createDvCodedText(mr));
-offset[3] = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc251::nnnnnnn"), '>', createDvCodedText(mr));
+// adicionar cada item do vetor
+offset[0] = mr.adicionaTermMapping(mr.adicionaCodePhrase("centc252::nnnnnny"), '>', createDvCodedText(mr));
+offset[1] = mr.adicionaTermMapping(mr.adicionaCodePhrase("rentc253::nnnngnn"), '<', createDvCodedText(mr));
+offset[2] = mr.adicionaTermMapping(mr.adicionaCodePhrase("dentc254::nnpnnnn"), '=', createDvCodedText(mr));
+offset[3] = mr.adicionaTermMapping(mr.adicionaCodePhrase("xentc255::innnnnn"), '>', createDvCodedText(mr));
 
 mr.endVector(offset);
 ```
