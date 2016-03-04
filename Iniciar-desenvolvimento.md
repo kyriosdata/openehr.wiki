@@ -72,5 +72,5 @@ items[1] = ...
 
 Finalizar o vetor informando a lista com as referências dos items inseridos no vetor.
 ``` java
-mr.endVector(items);
+int index = mr.endVector(items);
 ```
